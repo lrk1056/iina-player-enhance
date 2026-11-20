@@ -1,163 +1,150 @@
+[English](README.md) | 简体中文
+
 <p align="center">
-<img height="256" src="https://iina.io/img/icon.png">
+<img height="256" src="./assets/logo.jpeg">
 </p>
 
 <h1 align="center">IINA</h1>
 
-<p align="center">IINA is the <b>modern</b> video player for macOS.</p>
-
-<p align="center">
-<a href="https://iina.io/">Website</a> ·
-<a href="https://github.com/iina/iina/releases">Releases</a> ·
-<a href="https://t.me/IINAUsers">Telegram Group</a>
+<p align="center">IINA 是一款 <b>现代化</b> 的 macOS 视频播放器。</p>
 </p>
+
+基于 iina-1.5.1 播放器二次开发的增强功能，增加视频的无损剪辑保存功能，类似于 IIna+QuickTime player 软件的剪辑的整合版本
+
+<img height="256" src="./assets/Snipaste_2026-11-20_14-02-41.jpeg">
+
+<img height="256" src="./assets/Snipaste_2026-11-20_14-04-06.jpeg">
 
 ---
 [![Crowdin](https://badges.crowdin.net/iina/localized.svg)](https://crowdin.com/project/iina)
-## Features
+## 功能特性
 
-* Based on [mpv](https://github.com/mpv-player/mpv), which provides the best decoding capacity on macOS
-* Designed with modern versions of macOS (11.0+) in mind
-* All the features you need for video and music: subtitles, playlists, chapters…and much, much more!
-* Non-destructive video clipping with a trim editor built into the progress bar
-* Force Touch, picture-in-picture and advanced Touch Bar support
-* Customizable user interface including multiple color schemes and on screen controller (OSC) layout positioning
-* Standalone Music Mode designed for audio files
-* Video thumbnails
-* Online subtitle searching and intelligent local subtitle matching
-* Unlimited playback history
-* Convenient and interactive settings for video/audio filters
-* Fully customizable keyboard, mouse, trackpad, and gesture controls
-* mpv configuration files and script system for advanced users
-* Command line tool and browser extensions provided
-* In active development
+* 基于 [mpv](https://github.com/mpv-player/mpv)，在 macOS 上提供最佳的解码能力
+* 专为现代版本的 macOS（11.0+）设计
+* 涵盖视频与音乐所需的一切功能：字幕、播放列表、章节……以及更多、更多！
+* 无损视频剪辑，进度条内建修剪编辑器
+* 支持 Force Touch、画中画以及进阶 Touch Bar
+* 可自定义的用户界面，包括多种配色方案与屏幕控制器（OSC）布局位置
+* 为音频文件设计的独立音乐模式
+* 视频缩略图
+* 在线字幕搜索与智能本地字幕匹配
+* 无限制的播放历史记录
+* 便捷且可交互的视频/音频滤镜设置
+* 完全可自定义的键盘、鼠标、触控板与手势控制
+* 面向高级用户的 mpv 配置文件与脚本系统
+* 提供命令行工具与浏览器扩展
+* 持续活跃开发中
 
-## Video clipping
+## 视频剪辑
 
-IINA can trim a video without touching the original file. The edit list lives in memory until you save, and the result is always written to a new file.
+IINA 可以在不改动原文件的前提下修剪视频。编辑列表在保存之前仅存在于内存中，结果始终写入一个新文件。
 
-### Entering and exiting
+### 进入与退出
 
-Use the **Clip** menu, or press <kbd>⌘T</kbd>. The editor opens at the current playback position and does not change the play/pause state.
+使用 **Clip**（剪辑）菜单，或按下 <kbd>⌘T</kbd>。编辑器会在当前播放位置打开，且不会改变播放/暂停状态。
 
-* <kbd>⌘T</kbd> — enter or exit the clip editor
-* <kbd>⌘Y</kbd> — split at the playhead
-* <kbd>⌘⌫</kbd> — delete the selected segment
-* **Clip → Keep Only Selected Segment** — drop everything else
-* <kbd>⌘E</kbd> — save the clip
-* <kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> — undo / redo (up to 5 steps)
+* <kbd>⌘T</kbd> — 进入或退出剪辑编辑器
+* <kbd>⌘Y</kbd> — 在播放头位置分割
+* <kbd>⌘⌫</kbd> — 删除选中的片段
+* **Clip → Keep Only Selected Segment**（仅保留选中片段）— 丢弃其余所有内容
+* <kbd>⌘E</kbd> — 保存剪辑
+* <kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> — 撤销 / 重做（最多 5 步）
 
-### Using the editor
+### 使用编辑器
 
-Drag the yellow handles at both ends of the progress bar to set the start and end of the selected segment. The progress bar distinguishes the edit state:
+拖动进度条两端的黄色手柄，即可设定选中片段的起点与终点。进度条会区分编辑状态：
 
-* **Solid yellow** — material that will be kept. The selected segment is drawn brighter than the other kept segments.
-* **Gray with diagonal hatching** — material that will be dropped.
-* **Bright vertical line with a diamond node** — a split point. Several split points can coexist and be counted at a glance.
+* **实心黄色** — 将被保留的部分。选中片段的显示亮度高于其他保留片段。
+* **带斜线纹理的灰色** — 将被丢弃的部分。
+* **带菱形节点的亮色竖线** — 分割点。多个分割点可以共存，并可一目了然地计数。
 
-With no edits, the progress bar keeps its normal appearance.
+在没有编辑时，进度条保持正常外观。
 
-### Saving the clip
+### 保存剪辑
 
-**Save Clip…** (<kbd>⌘E</kbd>) suggests `<original name>-clip.<extension>` in the source file's directory, using the original extension for common containers and falling back to `.mkv` otherwise. The source file is never overwritten; choosing it as the destination is rejected. The control bar shows export progress and offers a cancel button.
+**Save Clip…**（保存剪辑，<kbd>⌘E</kbd>）会在源文件所在目录建议 `<原文件名>-clip.<扩展名>`，常见容器沿用原扩展名，其他情况回退为 `.mkv`。源文件永远不会被覆盖；选择它作为保存目标会被拒绝。控制栏会显示导出进度，并提供取消按钮。
 
-### Limitations
+### 已知限制
 
-* Export uses stream copy without re-encoding, so cuts are aligned to keyframes and are not frame-accurate.
-* Only video and audio streams are copied; subtitles and attachments are not included.
-* Undo history is capped at 5 steps. **Reset** returns to the unedited range at any time.
-* The clip editor is unavailable in mini player, picture-in-picture, and for network streams. The A-B loop handles are hidden while editing.
+* 导出采用流复制（stream copy）而不重新编码，因此剪切点会对齐到关键帧，无法做到逐帧精确。
+* 仅复制视频与音频流；字幕和附件不会被包含。
+* 撤销历史上限为 5 步。**Reset**（重置）可随时恢复到未编辑的范围。
+* 迷你播放器、画中画模式以及网络流中不可使用剪辑编辑器。编辑期间会隐藏 A-B 循环手柄。
 
-## Downloading
+## 构建
 
-You can get IINA through several sources. For the latest stable and beta releases, visit the [GitHub release page](https://github.com/iina/iina/releases) or the [IINA official website](https://iina.io/). If you want to try out the latest features and improvements before they are officially released, you can download the nightly builds from our [Nightly Download Page](https://iina.io/nightly/).
+IINA 使用 mpv 进行媒体播放。要构建 IINA，你可以获取我们已经构建好的库副本（按照下面的说明操作），也可以跳转到[这些说明](#手动构建-mpv)自行构建。
 
-> [!IMPORTANT]
-> Nightly builds are generated by GitHub automatically for every commits, which might be buggy and unusable. If you find a bug, please follow the [contributing section](#Contributing) and file an issue.
+### 使用预编译库
 
-## Building
-
-IINA uses mpv for media playback. To build IINA, you can either fetch copies of these libraries we have already built (using the instructions below) or build them yourself by skipping to [these instructions](#building-mpv-manually).
-
-### Using the pre-compiled libraries
-
-1. Download pre-compiled libraries by running
+1. 运行以下命令下载预编译库
 
 ```console
 ./other/download_libs.sh
 ```
 
 > [!TIP]
-> - By default the shell script downloads universal binaries. You can download arch-specific binaries using `--arch <ARCH>` (`universal`, `arm64` or `x86_64`)
-> - Files are downloaded in parallel (5 concurrent downloads by default). You can change this using `--parallel <N>` (from 1 to...)
-> - If you want to build an older IINA version you must change `DYLIBS_DOWNLOAD_PATH` in the script to download the corresponding dylibs. For example, `https://iina.io/dylibs/1.2.0/universal/fileList.txt`.
+> - 默认情况下，脚本会下载 universal（通用）二进制文件。你也可以使用 `--arch <ARCH>` 下载特定架构的二进制文件（`universal`、`arm64` 或 `x86_64`）
+> - 文件会并行下载（默认 5 个并发）。可以使用 `--parallel <N>` 修改并发数（从 1 起不设上限）
+> - 如果要构建旧版本的 IINA，必须修改脚本中的 `DYLIBS_DOWNLOAD_PATH` 以下载对应的 dylibs。例如 `https://iina.io/dylibs/1.2.0/universal/fileList.txt`。
 
 > [!NOTE]
-> The build copies libraries from `deps/lib` and expects `deps/executable/youtube-dl`. If it fails during the Copy phase, make sure both exist; link `yt-dlp` as described under [Building mpv manually](#building-mpv-manually).
+> 构建过程会从 `deps/lib` 复制库文件，并要求存在 `deps/executable/youtube-dl`。如果构建在 Copy 阶段失败，请确认两者都存在；并按照[手动构建 mpv](#手动构建-mpv)中的说明链接 `yt-dlp`。
 
-2. Open iina.xcodeproj in the [latest public version of Xcode](https://apps.apple.com/app/xcode/id497799835). *IINA may not build if you use any other version.*
+2. 使用[最新公开发布的 Xcode](https://apps.apple.com/app/xcode/id497799835) 打开 iina.xcodeproj。*使用其他版本可能导致 IINA 无法构建。*
 
-3. Build the project.
+3. 构建项目。
 
-### Building mpv manually
+### 手动构建 mpv
 
-1. Build your own copy of mpv. You can use our [official build scripts](https://github.com/iina/deps-buildscripts) to build mpv and all other dependencies.
+1. 构建你自己的 mpv 副本。可以使用我们的[官方构建脚本](https://github.com/iina/deps-buildscripts)来构建 mpv 及所有其他依赖。
 
-2. Run `other/parse_doc.rb`. This script will fetch the latest mpv documentation and generate `MPVOption.swift`, `MPVCommand.swift` and `MPVProperty.swift`. Copy them from `other/` to `iina/`, replacing the current files. This is only needed when updating libmpv. Note that if the API changes, the player source code may also need to be changed.
+2. 运行 `other/parse_doc.rb`。该脚本会获取最新的 mpv 文档并生成 `MPVOption.swift`、`MPVCommand.swift` 和 `MPVProperty.swift`。将它们从 `other/` 复制到 `iina/`，替换现有文件。仅在更新 libmpv 时需要执行此步骤。注意：如果 API 发生变化，播放器源代码可能也需要相应修改。
 
-3. Link the *yt-dlp* dependency to deps/executable
+3. 将 *yt-dlp* 依赖链接到 deps/executable
 
    ```console
    mkdir -p deps/executable
    ln -s $(which yt-dlp) deps/executable/youtube-dl
    ```
 
-4. Open `iina.xcodeproj` in the [latest public version of Xcode](https://apps.apple.com/app/xcode/id497799835). *IINA may not build if you use any other version.*
+4. 使用[最新公开发布的 Xcode](https://apps.apple.com/app/xcode/id497799835) 打开 `iina.xcodeproj`。*使用其他版本可能导致 IINA 无法构建。*
 
-5. Remove all references to `.dylib` files from the Frameworks group in the sidebar and add all the `.dylib` files in `deps/lib` to that group by clicking  "Add Files to iina..." in the context menu.
+5. 在侧边栏的 Frameworks 分组中移除所有 `.dylib` 文件的引用，然后通过右键菜单点击 "Add Files to iina..."，将 `deps/lib` 中的所有 `.dylib` 文件添加到该分组。
 
-6. Add all the imported `.dylib` files into the "Copy Dylibs" phase under "Build Phases" tab of the iina target.
+6. 将所有导入的 `.dylib` 文件加入 iina target 的 "Build Phases" 标签页下的 "Copy Dylibs" 阶段。
 
-7. Make sure the necessary `.dylib` files are present in the "Link Binary With Libraries" phase under "Build Phases". Xcode should have already added all dylibs under this section.
+7. 确保 "Build Phases" 下的 "Link Binary With Libraries" 阶段中包含所需的 `.dylib` 文件。Xcode 应该已经自动添加了所有 dylibs。
 
-8. Build the project.
+8. 构建项目。
 
-## Contributing
 
-IINA is always looking for contributions, whether it's through bug reports, code, or new translations.
+## IINA 插件列表
 
-* If you find a bug in IINA, or would like to suggest a new feature or enhancement, it'd be nice if you could [search your problem first](https://github.com/iina/iina/issues); while we don't mind duplicates, keeping issues unique helps us save time and consolidates effort. If you can't find your issue, feel free to [file a new one](https://github.com/iina/iina/issues/new/choose).
+### 官方插件
+- **[Online Media](https://github.com/iina/plugin-online-media)** (`iina/plugin-online-media`) - 增强在线流媒体播放与下载体验。
+- **[OpenSubtitles](https://github.com/iina/plugin-opensub)** (`iina/plugin-opensub`) - 搜索并下载字幕。
+- **[User Scripts](https://github.com/iina/plugin-userscript)** (`iina/plugin-userscript`) - 运行自定义 JavaScript 片段。
 
-* If you're looking to contribute code, please read [CONTRIBUTING.md](CONTRIBUTING.md) — it has information on IINA's process for handling contributions, and tips on how the code is structured to make your work easier.
+### 社区插件
 
-* If you'd like to translate IINA to your language, please visit [IINA's instance of Crowdin](https://translate.iina.io/). You can create an account for free and start translating. Please do not send a pull request to this repo directly, Crowdin will automatically sync new translations with our repo. If you want to translate IINA into a new language that is currently not on the list, feel free to open an issue.
+社区插件可以在 IINA 的「设置 → 插件」中的插件商店里直接浏览与安装。列表维护在 [`plugins.json`](plugins.json) 中。
 
-## IINA Plugins List
+<img src="https://iina.io/img/blog/150-release/plugin-store.png" alt="IINA 插件商店" width="600">
 
-### Official Plugins
-- **[Online Media](https://github.com/iina/plugin-online-media)** (`iina/plugin-online-media`) - Enhances online streaming and downloading.
-- **[OpenSubtitles](https://github.com/iina/plugin-opensub)** (`iina/plugin-opensub`) - Search and download subtitles.
-- **[User Scripts](https://github.com/iina/plugin-userscript)** (`iina/plugin-userscript`) - Run custom JavaScript snippets.
-
-### Community Plugins
-
-Community plugins can be browsed and installed directly from the plugin store in IINA's Settings → Plugins. The list is maintained in [`plugins.json`](plugins.json).
-
-<img src="https://iina.io/img/blog/150-release/plugin-store.png" alt="IINA plugin store" width="600">
-
-> 💡 **Want to list your plugin?**
+> 💡 **想让你的插件被收录？**
 >
-> Open a pull request that adds an entry to [`plugins.json`](plugins.json), keeping the list sorted alphabetically by `name`:
+> 提交一个 pull request，在 [`plugins.json`](plugins.json) 中添加一条记录，并保持列表按 `name` 字母顺序排列：
 >
 > ```json
 > {
->   "name": "My Plugin",
+>   "name": "我的插件",
 >   "url": "https://github.com/username/iina-my-plugin",
->   "desc": "A short, one-sentence description of what the plugin does.",
+>   "desc": "用一句话简要描述插件的功能。",
 >   "id": "com.username.my-plugin"
 > }
 > ```
 >
-> `id` must match the `identifier` in your plugin's `Info.json`. Once merged, your plugin will show up in the in-app plugin store.
+> `id` 必须与你插件的 `Info.json` 中的 `identifier` 一致。合并后，你的插件就会出现在应用内的插件商店中。
 >
-> Looking to build one? Check out the [plugin documentation](https://docs.iina.io/) to learn how they work.
+> 想开发一款插件？请查阅[插件文档](https://docs.iina.io/)了解插件的工作原理。
