@@ -134,7 +134,9 @@ class Assrt {
         self.token = token
         usesUserToken = true
       } else {
-        self.token = "5IzWrb2J099vmA96ECQXwdRSe9xdoBUv"
+        // 不内置共享令牌：未配置个人令牌时由 checkToken() 引导用户填写。
+        // 公开仓库不得携带可直接使用的第三方令牌。
+        self.token = ""
       }
     }
 
@@ -178,7 +180,8 @@ class Assrt {
         }
         return false
       }
-      return true
+      // 没有可回退的共享令牌：用户未提供个人令牌时取消本次请求。
+      return false
     }
 
     func search(_ query: String) -> Promise<[Subtitle]> {

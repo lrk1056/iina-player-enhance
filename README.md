@@ -9,7 +9,9 @@
 <p align="center">IINA 是一款 <b>现代化</b> 的 macOS 视频播放器。</p>
 </p>
 
-基于 iina-1.5.1 播放器二次开发的增强功能，增加视频的无损剪辑保存功能，类似于 IIna+QuickTime player 软件的剪辑的整合版本
+本项目是基于 [IINA](https://github.com/iina/iina) 1.5.1 的二次开发分支，新增视频无损剪辑保存等功能，相当于把 IINA 的播放能力与 QuickTime Player 的剪辑能力整合在一起。
+
+> **非官方分支**：本项目与 IINA 官方团队无隶属关系，不以官方名义分发。上游 IINA 以 GPLv3 发布，本项目作为其衍生作品同样遵循 GPLv3，详见 [COPYING](./COPYING)。
 
 <img height="256" src="./assets/Snipaste_2026-11-20_14-02-41.jpeg">
 
@@ -17,6 +19,7 @@
 
 ---
 [![Crowdin](https://badges.crowdin.net/iina/localized.svg)](https://crowdin.com/project/iina)
+
 ## 功能特性
 
 * 基于 [mpv](https://github.com/mpv-player/mpv)，在 macOS 上提供最佳的解码能力
@@ -148,3 +151,9 @@ IINA 使用 mpv 进行媒体播放。要构建 IINA，你可以获取我们已�
 > `id` 必须与你插件的 `Info.json` 中的 `identifier` 一致。合并后，你的插件就会出现在应用内的插件商店中。
 >
 > 想开发一款插件？请查阅[插件文档](https://docs.iina.io/)了解插件的工作原理。
+
+---
+
+## 许可证
+
+本项目是 [IINA](https://github.com/iina/iina) 的衍生作品，遵循 GNU General Public License v3.0，全文见 [COPYING](./COPYING)。上游代码版权归 IINA 作者所有；本项目新增修改的版权归其贡献者所有。

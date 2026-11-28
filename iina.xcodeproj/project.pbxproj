@@ -2705,7 +2705,7 @@
 					};
 					84EB1ED51D2F51D3004FA5A1 = {
 						CreatedOnToolsVersion = 7.3.1;
-						DevelopmentTeam = 67CQ77V27R;
+						DevelopmentTeam = "";
 						LastSwiftMigration = 1020;
 						ProvisioningStyle = Automatic;
 					};
@@ -2714,7 +2714,7 @@
 					};
 					E3DE8DC91FD8166A0021921C = {
 						CreatedOnToolsVersion = 9.1;
-						DevelopmentTeam = 67CQ77V27R;
+						DevelopmentTeam = "";
 						LastSwiftMigration = 1020;
 						ProvisioningStyle = Manual;
 					};

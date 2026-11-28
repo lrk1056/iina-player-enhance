@@ -105,7 +105,10 @@ class OpenSubClient {
   /// The API key identifies the _application_ using the
   /// [REST API](https://opensubtitles.stoplight.io/docs/opensubtitles-api/e3750fd63a100-getting-started),
   /// not the  [Open Subtitles](https://www.opensubtitles.com/) user.
-  private let apiKey = "SPX87dlUuuHpxeh5u3rd7dHekOT6oYpx"
+  /// 不内置共享 Key。请通过系统偏好写入自己的 Key：
+  /// `defaults write com.colliderli.iina openSubApiKey "<your-api-key>"`
+  /// 未配置时该字幕源返回 401，不影响其他功能。
+  private let apiKey = UserDefaults.standard.string(forKey: "openSubApiKey") ?? ""
 
   /// [JSON decoder](https://developer.apple.com/documentation/foundation/jsondecoder) properly configured
   /// to decode responses from API methods.
@@ -506,7 +509,7 @@ class OpenSubClient {
   /// section of the REST API documentation.
   /// - Returns: Dictionary containing the headers.
   private func formHeaders() -> [String: String] {
-    var headers = ["Accept": "*/*", "Api-Key": String(apiKey.reversed()),
+    var headers = ["Accept": "*/*", "Api-Key": apiKey,
                    "Content-Type": "application/json", "User-Agent": userAgent]
     guard let token = token else { return headers }
     headers["Authorization"] = "Bearer \(token)"
